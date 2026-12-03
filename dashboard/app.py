@@ -1,15 +1,17 @@
 from pathlib import Path
+
 import joblib
 import polars as pl
 import streamlit as st
+from components.forecast_charts import plot_shap_importance, plot_sku_forecast
+from components.roi_simulator import plot_roi_comparison
+
 from forecasting.config import get_settings
 from forecasting.inventory.optimizer import compute_inventory_policy
 from forecasting.inventory.roi import simulate_roi_impact
 from forecasting.models.evaluate import evaluate_forecasts
 from forecasting.models.explain import compute_global_shap
 from forecasting.models.lgbm_forecaster import prepare_pandas_frame
-from components.forecast_charts import plot_shap_importance, plot_sku_forecast
-from components.roi_simulator import plot_roi_comparison
 
 st.set_page_config(page_title="Supply Chain Demand & Inventory Engine", layout="wide")
 

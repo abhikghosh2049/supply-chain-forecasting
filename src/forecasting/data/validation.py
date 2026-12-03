@@ -1,6 +1,5 @@
 import polars as pl
 
-
 REQUIRED_COLUMNS = [
     "id",
     "item_id",

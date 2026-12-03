@@ -1,6 +1,6 @@
-import numpy as np
 import polars as pl
 from scipy.stats import norm
+
 from forecasting.config import Settings
 
 

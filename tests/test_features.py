@@ -1,5 +1,7 @@
 from datetime import date, timedelta
+
 import polars as pl
+
 from forecasting.data.features import build_features
 from forecasting.data.validation import validate_feature_table
 

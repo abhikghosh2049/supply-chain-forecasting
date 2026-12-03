@@ -13,7 +13,7 @@ def plot_sku_forecast(sku_pd: pd.DataFrame, item_id: str) -> go.Figure:
             y=pd.concat([sku_pd["pred_p90"], sku_pd["pred_p50"][::-1]]),
             fill="toself",
             fillcolor="rgba(31, 119, 180, 0.18)",
-            line=dict(color="rgba(255,255,255,0)"),
+            line={"color": "rgba(255,255,255,0)"},
             name="P50–P90 Safety Band",
         )
     )
@@ -24,7 +24,7 @@ def plot_sku_forecast(sku_pd: pd.DataFrame, item_id: str) -> go.Figure:
             y=sku_pd["sales"],
             mode="lines+markers",
             name="Actual Sales",
-            line=dict(color="#111827", width=2),
+            line={"color": "#111827", "width": 2},
         )
     )
 
@@ -34,7 +34,7 @@ def plot_sku_forecast(sku_pd: pd.DataFrame, item_id: str) -> go.Figure:
             y=sku_pd["pred_tweedie"],
             mode="lines",
             name="ML Forecast (Tweedie)",
-            line=dict(color="#2563EB", width=2.5, dash="dash"),
+            line={"color": "#2563EB", "width": 2.5, "dash": "dash"},
         )
     )
 

@@ -1,8 +1,9 @@
-from prefect import flow, task
 import polars as pl
+from prefect import flow, task
+
 from forecasting.config import Settings, get_settings
-from forecasting.data.ingest import ingest_m5_data
 from forecasting.data.features import build_features
+from forecasting.data.ingest import ingest_m5_data
 from forecasting.data.validation import validate_feature_table
 from forecasting.models.lgbm_forecaster import train_and_log_lgbm
 from forecasting.monitoring.drift import generate_drift_report
@@ -31,7 +32,7 @@ def drift_task(df: pl.DataFrame, settings: Settings):
 def training_flow(config_dir: str = "configs"):
     settings = get_settings(config_dir)
     df = prepare_data_task(settings)
-    _, val_preds, metrics = train_task(df, settings)
+    _, _val_preds, metrics = train_task(df, settings)
     drift_path = drift_task(df, settings)
     print(f"Training flow complete. Drift report saved to: {drift_path}")
     return metrics

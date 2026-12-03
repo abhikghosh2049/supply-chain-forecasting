@@ -1,5 +1,6 @@
-from prefect import flow, task
 import polars as pl
+from prefect import flow, task
+
 from forecasting.config import Settings, get_settings
 from forecasting.inventory.optimizer import compute_inventory_policy
 from forecasting.inventory.roi import simulate_roi_impact

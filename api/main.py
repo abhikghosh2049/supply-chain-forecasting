@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+
 import polars as pl
+from fastapi import FastAPI
+
 from api.routes import forecast, inventory
 from forecasting.config import get_settings
 

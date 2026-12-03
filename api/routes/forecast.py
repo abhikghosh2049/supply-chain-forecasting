@@ -1,5 +1,6 @@
-from fastapi import APIRouter, HTTPException, Request
 import polars as pl
+from fastapi import APIRouter, HTTPException, Request
+
 from api.schemas import (
     BatchForecastRequest,
     ForecastPoint,

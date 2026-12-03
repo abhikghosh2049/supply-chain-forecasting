@@ -1,4 +1,5 @@
 import polars as pl
+
 from forecasting.config import get_settings
 from forecasting.inventory.optimizer import compute_inventory_policy
 from forecasting.inventory.roi import simulate_roi_impact

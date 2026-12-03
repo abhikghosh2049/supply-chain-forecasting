@@ -1,5 +1,7 @@
 from pathlib import Path
+
 import polars as pl
+
 from forecasting.config import Settings
 
 DRIFT_COLS = ["sales", "sell_price", "lag_28", "rmean_28_28", "price_momentum_28"]
@@ -26,8 +28,8 @@ def generate_drift_report(df: pl.DataFrame, settings: Settings, sample_size: int
 
     # Handle both Evidently 0.4-0.6 and 0.7+ APIs cleanly
     try:
-        from evidently.report import Report
         from evidently.metric_preset import DataDriftPreset
+        from evidently.report import Report
 
         report = Report(metrics=[DataDriftPreset()])
         report.run(reference_data=ref_pd, current_data=curr_pd)

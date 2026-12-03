@@ -1,5 +1,7 @@
 from pathlib import Path
+
 import polars as pl
+
 from forecasting.config import Settings
 
 
