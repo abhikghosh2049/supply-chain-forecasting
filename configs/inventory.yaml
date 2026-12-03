@@ -1,0 +1,7 @@
+inventory:
+  lead_time_days: 7
+  lead_time_std_days: 1.5
+  service_level: 0.95          # 95% cycle service level (Z ≈ 1.645)
+  holding_cost_rate_annual: 0.25   # 25% of unit price per year
+  stockout_cost_multiplier: 1.5    # Lost margin + penalty = 1.5x unit price
+  review_period_days: 7

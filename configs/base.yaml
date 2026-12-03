@@ -1,0 +1,13 @@
+project:
+  name: "supply-chain-forecasting"
+  random_seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  predictions_dir: "data/predictions"
+  monitoring_dir: "data/monitoring"
+  store_ids: ["CA_1"]          # Start with 1 store for fast local runs; expand later
+  max_days: 730                # Last 2 years of M5 history (fast & captures full seasonality)
+  forecast_horizon: 28         # 28-day multi-horizon forecast
+  val_days: 28                 # Last 28 days used as validation split
